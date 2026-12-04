@@ -6,7 +6,7 @@ public:
         int count = 1;
         int val = nums[0];
 
-        for(int j = 0; j < n; j++) {
+        for(int j = 1; j < n; j++) {
             if(nums[j] != val) {
                 val = nums[j]; // val needs to be updated before swapping
                 swap(nums[i], nums[j]);
