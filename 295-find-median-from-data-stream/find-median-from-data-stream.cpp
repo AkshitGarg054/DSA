@@ -8,7 +8,10 @@ public:
         
     }
     
-    void addNum(int num) {
+    // 1. Always insert into min_heap.
+    // 2. Move its smallest element to max_heap.
+    // 3. If max_heap becomes larger, balance by moving its largest element back.
+    void addNum(int num) { // [8, 10]   [15, 20] (incoming element = 2)  --> [8, 10] [2, 15, 20] --> [2, 8, 10] [15, 20] --> [2, 8] [10, 15, 20]
         min_heap.push(num); // always push the incoming element in min heap
 
         int ele = min_heap.top(); // pop from minheap and push to max heap
