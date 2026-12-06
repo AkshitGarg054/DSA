@@ -8,6 +8,9 @@ public:
     // as we need to compare with prev, so we need to keep track of prev node in inorder traversal.
     // NOTE: we only need to update the prev for (root -> right) because sirf (root -> right) ka hi (root) prev hoga, (root -> left) ka nhii. ...because root->val is smaller than root->right->val only, not root->left->val.
 
+    // Only one incorrect pair (adjacent nodes swapped): [1, 3, 2, 4] (3 and 2 are swapped) --> [1, 2, 3, 4]
+    // Two incorrect pairs (non-adjacent nodes swapped): [1, 5, 4, 3, 6] (5 > 4 and 4 > 3 ...two violations) --> [1, 3, 4, 5, 6] (swapping 3 and 5 will create two violations)
+
     TreeNode* prev = NULL;
     TreeNode* first = NULL;
     TreeNode* last = NULL;
