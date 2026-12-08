@@ -3,14 +3,14 @@ public:
     int dp[302][302];
 
     int solve(int i, int j, vector<int> &nums) {
-        if(i + 1 >= j) return 0;
+        if(i > j) return 0;
         if(dp[i][j] != -1) return dp[i][j];
 
         long long maxi = INT_MIN;
 
-        for(int k = i + 1; k <= j - 1; k++) {
-            long long cost = 1LL * nums[i] * nums[k] * nums[j];
-            long long coins = cost + solve(i, k, nums) + solve(k, j, nums);
+        for(int k = i; k <= j; k++) {
+            long long cost = 1LL * nums[i - 1] * nums[k] * nums[j + 1];
+            long long coins = cost + solve(i, k - 1, nums) + solve(k + 1, j, nums);
             maxi = max(maxi, coins);
         }
 
@@ -23,7 +23,7 @@ public:
         nums.insert(nums.begin(), 1);
 
         memset(dp, -1, sizeof(dp));
-        int ans = solve(0, nums.size() - 1, nums);
+        int ans = solve(1, nums.size() - 2, nums);
         return ans;
     }
 };
